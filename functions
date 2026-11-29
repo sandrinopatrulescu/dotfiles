@@ -2069,6 +2069,13 @@ to-widescreen() { # converts video in YT Shorts format to widescreen (for YT upl
     "${input%.*}_widescreen.${input##*.}"
 }
 
+re-encode() {
+    local input="$1"
+    local output="${input%.*}.re-encoded.mp4"
+
+    ffmpeg -i "$input" "$output"
+}
+
 # }}}
 
 
